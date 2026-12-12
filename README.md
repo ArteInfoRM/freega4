@@ -64,13 +64,22 @@ Before enabling GA4 tracking, configure Google Consent Mode in your cookie banne
 
 Only one system should update Google consent signals such as `analytics_storage`, `ad_storage`, `ad_user_data` and `ad_personalization`. If your cookie banner already manages Consent Mode, do not add a second bridge in the theme or in another module.
 
+### Art Cookie Choices Pro 1.7.1
+
+For Basic mode, enable Free GA4 and configure its measurement ID. In Cookiechoices,
+enable Consent Mode and Analytics, select Basic and leave the GA4 ID blank.
+Place Cookiechoices first in `displayHeader` and remove independent tag loaders.
+Cookiechoices loads the tag after Analytics consent. Free GA4 skips product,
+cart and purchase events before consent and after withdrawal, without replay.
+With Advanced or without this integration, Free GA4 keeps its usual loader.
+
 ## What the module outputs
 
 ### Hooks used
 
 The module registers and uses these hooks:
 
-- `displayHeader` → outputs the GA4 global tag (`views/templates/hook/gtag.tpl`).
+- `displayHeader` → outputs the GA4 global tag unless Cookiechoices manages Basic mode (`views/templates/hook/gtag.tpl`).
 - `displayFooterProduct` → outputs `view_item` event (`views/templates/hook/productview.tpl`).
 - `displayFooter` → outputs `add_to_cart` tracking (`views/templates/hook/ga4_jscart_vanilla.tpl`).
 - `orderConfirmation` → outputs `purchase` event (`views/templates/hook/orderconfirmation.tpl`).

@@ -7,7 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 License: MIT.
 
-## [Unreleased]
+## [1.1.2] - 2026-12-12
+
+- Defer tag loading to Art Cookie Choices Pro 1.7.1 in Basic mode and skip e-commerce events without Analytics consent.
+- Keep the purchase event syntactically valid when an order has no item rows.
 
 ## [1.1.1] - 2026-06-21
 

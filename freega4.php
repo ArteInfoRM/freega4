@@ -8,7 +8,7 @@
  * @copyright 2009-2026 Tecnoacquisti.com
  * @license   https://opensource.org/licenses/MIT MIT License
  *
- * @version   1.1.1
+ * @version   1.1.2
  */
 if (!defined('_PS_VERSION_')) {
     exit;
@@ -22,7 +22,7 @@ class Freega4 extends Module
     {
         $this->name = 'freega4';
         $this->tab = 'analytics_stats';
-        $this->version = '1.1.1';
+        $this->version = '1.1.2';
         $this->author = 'Tecnoacquisti.com';
         $this->need_instance = 0;
 
@@ -248,29 +248,44 @@ class Freega4 extends Module
     }
 
     /**
-     * Add the CSS & JavaScript files you want to be added on the FO.
+     * Return the active measurement ID for the consent manager.
      */
+    public function consentMeasurementId()
+    {
+        $id = (string) Configuration::get('FREEGA4_GTAG_ID');
+
+        return $this->active && Configuration::get('FREEGA4_ACTIVE') && preg_match('/^G-[A-Z0-9]{4,32}$/D', $id) ? $id : '';
+    }
+
+    private function usesBasicConsent()
+    {
+        $consent = Module::getInstanceByName('artcokiechoicespro');
+
+        return $consent && method_exists($consent, 'usesBasicConsent') && $consent->usesBasicConsent();
+    }
+
     public function hookDisplayHeader()
     {
-        $active = (int) Configuration::get('FREEGA4_ACTIVE');
-        $gtag_id = (string) Configuration::get('FREEGA4_GTAG_ID');
-
-        $this->smarty->assign([
-            'gtag_id' => $gtag_id,
-        ]);
-
-        if ($active === 1 && $gtag_id !== '') {
-            return $this->display(__FILE__, 'gtag.tpl');
+        $id = $this->consentMeasurementId();
+        if ($id === '') {
+            return '';
         }
+
+        if ($this->usesBasicConsent()) {
+            return '';
+        }
+
+        $this->smarty->assign(['gtag_id' => $id]);
+
+        return $this->display(__FILE__, 'gtag.tpl');
     }
 
     public function hookDisplayFooterProduct()
     {
-        $active = (int) Configuration::get('FREEGA4_ACTIVE');
         $ecommerce = (int) Configuration::get('FREEGA4_ECOMMERCE');
-        $gtag_id = (string) Configuration::get('FREEGA4_GTAG_ID');
 
-        if ($active === 1 && $ecommerce === 1 && $gtag_id !== '') {
+        if ($ecommerce === 1 && $this->consentMeasurementId() !== '') {
+            $this->smarty->assign('freega4_basic', $this->usesBasicConsent());
             $id_product = (int) Tools::getValue('id_product');
             $lang_id = (int) Configuration::get('PS_LANG_DEFAULT');
             $product = new Product($id_product, false, $lang_id);
@@ -296,11 +311,10 @@ class Freega4 extends Module
 
     public function hookOrderConfirmation($params)
     {
-        $active = (int) Configuration::get('FREEGA4_ACTIVE');
         $ecommerce = (int) Configuration::get('FREEGA4_ECOMMERCE');
-        $gtag_id = (string) Configuration::get('FREEGA4_GTAG_ID');
 
-        if ($active === 1 && $ecommerce === 1 && $gtag_id !== '') {
+        if ($ecommerce === 1 && $this->consentMeasurementId() !== '') {
+            $this->smarty->assign('freega4_basic', $this->usesBasicConsent());
             $order = $params['order'];
             $order_id = $order->reference;
             $total_paid = $order->total_paid;
@@ -362,11 +376,10 @@ class Freega4 extends Module
 
     public function hookDisplayFooter()
     {
-        $active = (int) Configuration::get('FREEGA4_ACTIVE');
-        $gtag_id = (string) Configuration::get('FREEGA4_GTAG_ID');
         $ecommerce = (int) Configuration::get('FREEGA4_ECOMMERCE');
 
-        if ($active === 1 && $ecommerce === 1 && $gtag_id !== '') {
+        if ($ecommerce === 1 && $this->consentMeasurementId() !== '') {
+            $this->smarty->assign('freega4_basic', $this->usesBasicConsent());
             return $this->display(__FILE__, 'ga4_jscart_vanilla.tpl');
         }
     }

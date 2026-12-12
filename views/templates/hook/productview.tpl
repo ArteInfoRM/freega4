@@ -6,7 +6,7 @@
  * @author    Tecnoacquisti.com <helpdesk@tecnoacquisti.com>
  * @copyright 2009-2026 Tecnoacquisti.com
  * @license   https://opensource.org/licenses/MIT MIT License
- * @version   1.1.1
+ * @version   1.1.2
  *}
 <!-- Start GA4 PrestaShop Module - view_item - by https://www.tecnoacquisti.com -->
 {if $product.id > 0}
@@ -17,7 +17,7 @@
     {/if}
 {literal}
 <script type="text/javascript">
-if (typeof gtag === 'function') {
+if (typeof gtag === 'function' && (!{/literal}{$freega4_basic|intval}{literal} || (window.artCookieTracking && window.artCookieTracking.canMeasure()))) {
     gtag("event", "view_item", {
         currency: "{/literal}{$currency.iso_code|escape:'javascript':'UTF-8'}{literal}",
         value: {/literal}{$product_price|floatval}{literal},

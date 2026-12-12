@@ -6,7 +6,7 @@
  * @author    Tecnoacquisti.com <helpdesk@tecnoacquisti.com>
  * @copyright 2009-2026 Tecnoacquisti.com
  * @license   https://opensource.org/licenses/MIT MIT License
- * @version   1.1.1
+ * @version   1.1.2
  *}
 <!-- Start GA4 PrestaShop Module by https://www.tecnoacquisti.com -->
 {literal}
@@ -17,7 +17,7 @@
                 function (event) {
                     if (event && event.reason && typeof event.resp !== 'undefined' && !event.resp.hasError) {
                         if (event.reason.linkAction =="add-to-cart" && event.reason.cart) {
-                            if (typeof gtag !== 'function') {
+                            if (typeof gtag !== 'function' || !(!{/literal}{$freega4_basic|intval}{literal} || (window.artCookieTracking && window.artCookieTracking.canMeasure()))) {
                                 return;
                             }
                             for (var {id_product: i, id_product_attribute: a, name: n, quantity: q, category: c, price: p} of event.reason.cart.products) {

@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>freega4 - README</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --text: #1f2933;
+            --muted: #5f6b7a;
+            --border: #d8dee6;
+            --panel: #f6f8fa;
+            --accent: #0b7285;
+        }
+        body {
+            margin: 0;
+            background: #fff;
+            color: var(--text);
+            font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+        }
+        main {
+            max-width: 1040px;
+            margin: 0 auto;
+            padding: 32px 24px 56px;
+        }
+        h1, h2, h3, h4 {
+            line-height: 1.25;
+            margin: 1.8em 0 .6em;
+        }
+        h1 {
+            margin-top: 0;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border);
+            font-size: 2rem;
+        }
+        h2 {
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border);
+            font-size: 1.45rem;
+        }
+        h3 {
+            font-size: 1.18rem;
+        }
+        p {
+            margin: .7em 0;
+        }
+        a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        blockquote {
+            margin: 1em 0;
+            padding: .7em 1em;
+            color: var(--muted);
+            border-left: 4px solid var(--border);
+            background: var(--panel);
+        }
+        code {
+            padding: .15em .35em;
+            border-radius: 4px;
+            background: var(--panel);
+            font-family: Consolas, Monaco, "Courier New", monospace;
+            font-size: .92em;
+        }
+        pre {
+            overflow: auto;
+            padding: 14px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            background: var(--panel);
+        }
+        pre code {
+            padding: 0;
+            background: transparent;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1em 0;
+        }
+        th, td {
+            padding: 8px 10px;
+            border: 1px solid var(--border);
+            vertical-align: top;
+        }
+        th {
+            background: var(--panel);
+            text-align: left;
+        }
+        ul, ol {
+            padding-left: 1.5em;
+        }
+        hr {
+            border: 0;
+            border-top: 1px solid var(--border);
+            margin: 2em 0;
+        }
+        .generated-note {
+            margin-bottom: 24px;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            background: var(--panel);
+            color: var(--muted);
+            font-size: .92em;
+        }
+    </style>
+</head>
+<body>
+<main>
+    <div class="generated-note">Generated from the Markdown source included with the module.</div>
+<h1>Free GA4 Integration (freega4)</h1>
+<p><img alt="Built for PrestaShop" src="https://img.shields.io/badge/Built%20for-PrestaShop-DF0067?logo=prestashop&amp;logoColor=white"></p>
+<p>A free module for integrating <strong>Google Analytics 4 (GA4)</strong> into PrestaShop.</p>
+<p>It injects the GA4 <code>gtag.js</code> snippet and (optionally) sends basic <strong>e-commerce events</strong> using PrestaShop’s front events.</p>
+<h2>Features</h2>
+<ul>
+<li>Add the GA4 <strong>Global Site Tag</strong> (<code>gtag.js</code>) to your storefront.</li>
+<li>Back Office configuration:</li>
+<li>Enable/disable the module output.</li>
+<li>Set your <strong>GA4 Measurement ID</strong> (e.g. <code>G-XXXXXXXXXX</code>).</li>
+<li>Enable <strong>E-commerce tracking</strong>.</li>
+<li>GA4 events implemented (when e-commerce tracking is enabled):</li>
+<li><code>view_item</code> on product page</li>
+<li><code>add_to_cart</code> when cart is updated via PrestaShop events</li>
+<li><code>purchase</code> on order confirmation</li>
+</ul>
+<h2>Requirements</h2>
+<ul>
+<li>PrestaShop <strong>1.6+</strong> (as declared by the module).</li>
+<li>For e-commerce tracking the module notes it “Requires PrestaShop &gt; 1.7.6.x”.</li>
+<li>A GA4 property and a valid Measurement ID.</li>
+</ul>
+<h2>Installation</h2>
+<ol>
+<li>Copy the module folder to:</li>
+</ol>
+<p>   <code>modules/freega4/</code></p>
+<ol>
+<li>In Back Office go to <strong>Modules &gt; Module Manager</strong>.</li>
+<li>Find <strong>Free GA4 Integration</strong> and click <strong>Install</strong>.</li>
+</ol>
+<h2>Configuration</h2>
+<p>Go to <strong>Modules &gt; Module Manager &gt; Free GA4 Integration &gt; Configure</strong>.</p>
+<h3>Settings</h3>
+<ul>
+<li><strong>Active</strong></li>
+<li>If disabled, the module won’t output any tracking code.</li>
+</ul>
+<ul>
+<li><strong>GA4 ID</strong></li>
+<li>Your GA4 Measurement ID (example: <code>G-XXXXXXXXXX</code>).</li>
+</ul>
+<ul>
+<li><strong>Ecommerce tracking</strong></li>
+<li>Enables additional GA4 e-commerce events.</li>
+</ul>
+<h3>Google Consent Mode</h3>
+<p><code>freega4</code> does not include a consent manager integration selector.</p>
+<p>Google Consent Mode v2 is now widely supported by modern cookie banners and CMPs, and is required for many Google Ads use cases in regions where Google requires consent signals. For this reason, consent should be configured in the cookie solution itself, not duplicated in this module.</p>
+<p>Before enabling GA4 tracking, configure Google Consent Mode in your cookie banner or CMP. Examples of supported solutions that can manage Consent Mode directly include:</p>
+<ul>
+<li><strong>LG Cookies Law</strong> / Linea Grafica</li>
+<li><strong>Art Cookie Choices Pro</strong></li>
+<li><strong>iubenda</strong></li>
+<li><strong>Cookiebot</strong></li>
+<li>Any equivalent CMP with Google Consent Mode v2 support</li>
+</ul>
+<p>Only one system should update Google consent signals such as <code>analytics_storage</code>, <code>ad_storage</code>, <code>ad_user_data</code> and <code>ad_personalization</code>. If your cookie banner already manages Consent Mode, do not add a second bridge in the theme or in another module.</p>
+<h3>Art Cookie Choices Pro 1.7.1</h3>
+<p>For Basic mode, enable Free GA4 and configure its measurement ID. In Cookiechoices, enable Consent Mode and Analytics, select Basic and leave the GA4 ID blank. Place Cookiechoices first in <code>displayHeader</code> and remove independent tag loaders. Cookiechoices loads the tag after Analytics consent. Free GA4 skips product, cart and purchase events before consent and after withdrawal, without replay. With Advanced or without this integration, Free GA4 keeps its usual loader.</p>
+<h2>What the module outputs</h2>
+<h3>Hooks used</h3>
+<p>The module registers and uses these hooks:</p>
+<ul>
+<li><code>displayHeader</code> → outputs the GA4 global tag unless Cookiechoices manages Basic mode (<code>views/templates/hook/gtag.tpl</code>).</li>
+<li><code>displayFooterProduct</code> → outputs <code>view_item</code> event (<code>views/templates/hook/productview.tpl</code>).</li>
+<li><code>displayFooter</code> → outputs <code>add_to_cart</code> tracking (<code>views/templates/hook/ga4_jscart_vanilla.tpl</code>).</li>
+<li><code>orderConfirmation</code> → outputs <code>purchase</code> event (<code>views/templates/hook/orderconfirmation.tpl</code>).</li>
+</ul>
+<h3>Events details</h3>
+<ul>
+<li><strong>Global Tag</strong> (<code>gtag.tpl</code>)</li>
+<li>Loads <code>https://www.googletagmanager.com/gtag/js?id=G-...</code></li>
+<li>Calls <code>gtag(&#039;config&#039;, &#039;G-...&#039;)</code></li>
+<li>Does not update Consent Mode. Consent signals must be managed by the configured cookie banner or CMP.</li>
+</ul>
+<ul>
+<li><strong>Product page</strong> (<code>productview.tpl</code>)</li>
+<li>Sends the <code>view_item</code> event.</li>
+</ul>
+<ul>
+<li><strong>Add to cart</strong> (<code>ga4_jscart_vanilla.tpl</code>)</li>
+<li>Listens to PrestaShop’s JS event <code>prestashop.on(&#039;updateCart&#039;, ...)</code>.</li>
+<li>Sends <code>add_to_cart</code> when <code>event.reason.linkAction == &#039;add-to-cart&#039;</code>.</li>
+</ul>
+<ul>
+<li><strong>Order confirmation</strong> (<code>orderconfirmation.tpl</code>)</li>
+<li>Sends <code>purchase</code> including order totals and item lines.</li>
+</ul>
+<h2>Notes / Troubleshooting</h2>
+<ul>
+<li>Make sure the GA4 ID is correct and the module is <strong>Active</strong>.</li>
+<li>Make sure Google Consent Mode is configured in your cookie banner or CMP before relying on GA4 or Google Ads measurement.</li>
+<li>If you don’t see events in GA4:</li>
+<li>Use GA4 <strong>DebugView</strong>.</li>
+<li>Check the browser console for JS errors.</li>
+<li>Verify that <code>gtag</code> is defined on the page (the global tag must load).</li>
+<li>The <code>add_to_cart</code> listener uses Vanilla JavaScript and does not require jQuery.</li>
+</ul>
+<h2>License</h2>
+<p>MIT.</p>
+<h2>Author / Support</h2>
+<ul>
+<li>Author: Tecnoacquisti.com</li>
+<li>Website: https://www.tecnoacquisti.com</li>
+</ul>
+
+</main>
+</body>
+</html>
